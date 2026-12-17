@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="246" viewBox="0 0 900 246" role="img" aria-labelledby="title desc">
+  <title id="title">Return on ad spend in a retargeting simulation</title>
+  <desc id="desc">The campaign gets credit for 250 sales, a return of 3 times ad spend. The model estimates 50 additional sales, a return of 0.6 times ad spend.</desc>
+  <rect width="900" height="246" rx="18" fill="#f3f2e9"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#163c33">
+    <g font-size="18" font-weight="700" letter-spacing="2">
+      <text x="34" y="41">RETURN ON AD SPEND</text>
+      <text x="864" y="41" text-anchor="end" fill="#52675f">SIMULATION</text>
+    </g>
+    <path d="M34 62H866" stroke="#c9d2c8" stroke-width="1.5"/>
+    <g font-size="29" font-weight="500">
+      <text x="34" y="124">Attributed</text>
+      <text x="34" y="201">Incremental</text>
+    </g>
+    <g fill="#e1e6dc">
+      <rect x="232" y="94" width="510" height="40" rx="5"/>
+      <rect x="232" y="171" width="510" height="40" rx="5"/>
+    </g>
+    <rect x="232" y="94" width="510" height="40" rx="5" fill="#156554"/>
+    <rect x="232" y="171" width="102" height="40" rx="5" fill="#cf642c"/>
+    <g font-size="39" font-weight="700" text-anchor="end">
+      <text x="865" y="128">3×</text>
+      <text x="865" y="205" fill="#a64017">0.6×</text>
+    </g>
+  </g>
+</svg>
