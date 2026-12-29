@@ -1,5 +1,7 @@
 <a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="lake-still.svg"><img src="lake-view.svg" width="100%" alt="Maksim Zhirnov — personal website. A mountain lake in winter by day, with falling snow. New Year lights."></picture></a>
 
+<p align="right"><sub>Build your own landscape with <a href="https://pixel-habitat.mzhirnov.com/"><strong>Pixel Habitat ↗</strong></a></sub></p>
+
 I work in fintech and build things for my home lab. These two projects tell me whether I need an umbrella and whether my servers are still up.
 
 <p align="center">
