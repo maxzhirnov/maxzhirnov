@@ -1,18 +1,40 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
+const timeZone = 'Europe/Moscow';
+const calendar = new Intl.DateTimeFormat('en-GB', { timeZone, month: 'numeric' });
 const clock = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'Europe/Moscow',
+  timeZone,
   hourCycle: 'h23',
   hour: '2-digit',
 });
 
-const scenes = {
+// The original four files and descriptions are our summer landscapes.
+const summer = {
   dawn: ['scenes/dawn', 'at sunrise'],
   day: ['scenes/day', 'in daylight'],
   sunset: ['lake', 'at sunset'],
   night: ['scenes/night', 'under the stars'],
 };
+
+const seasons = ['winter', 'spring', 'summer', 'autumn'];
+const scenery = {
+  winter: 'snow falling on the firs',
+  spring: 'pink blossoms along the shore',
+  autumn: 'golden leaves drifting from the trees',
+};
+
+export function currentSeason(now) {
+  const month = Number(calendar.format(now));
+  return seasons[Math.floor((month % 12) / 3)];
+}
+
+function sceneFor(season, time) {
+  if (season === 'summer') return summer[time];
+  return ['scenes/' + season + '/' + time, summer[time][1] + ', with ' + scenery[season]];
+}
+
+const scenes = seasons.flatMap(season => Object.keys(summer).map(time => sceneFor(season, time)));
 
 // Use the actual time, including on manual runs and delayed cron jobs.
 export function currentScene(now) {
@@ -24,12 +46,12 @@ export function currentScene(now) {
 }
 
 export function updateLandscape(readme, now) {
-  const [file, description] = scenes[currentScene(now)];
+  const [file, description] = sceneFor(currentSeason(now), currentScene(now));
   const lines = readme.split('\n');
   const banners = lines.filter(line => line.includes('Maksim Zhirnov — personal website.'));
   if (banners.length !== 1) throw Error('Expected one landscape banner');
   const original = banners[0];
-  const known = Object.values(scenes).some(([path, text]) =>
+  const known = scenes.some(([path, text]) =>
     original.includes('srcset="' + path + '.png"') &&
     original.includes('src="' + path + '.gif"') &&
     original.includes('A cabin by a mountain lake ' + text + '."')
@@ -47,5 +69,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const original = readFileSync('README.md', 'utf8');
   const updated = updateLandscape(original, now);
   if (updated !== original) writeFileSync('README.md', updated);
-  console.log(now.toISOString(), currentScene(now), updated === original ? 'unchanged' : 'updated');
+  console.log(now.toISOString(), currentSeason(now), currentScene(now), updated === original ? 'unchanged' : 'updated');
 }
