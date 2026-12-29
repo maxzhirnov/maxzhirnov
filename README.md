@@ -2,7 +2,15 @@
 
 <p align="right"><sub>Build your own landscape with <a href="https://pixel-habitat.mzhirnov.com/"><strong>Pixel Habitat ↗</strong></a></sub></p>
 
-I work in fintech and build things for my home lab. These two projects tell me whether I need an umbrella and whether my servers are still up.
+I work in fintech. In my spare time I take photos, run a home lab and draw tiny worlds in code.
+
+<p align="center">
+  <a href="https://pixel-habitat.mzhirnov.com/"><picture><source media="(max-width: 700px)" srcset="projects/pixel-habitat-small.png"><img width="32%" src="projects/pixel-habitat.png" alt="Pixel Habitat — build a pixel landscape for your GitHub profile"></picture></a>
+  <a href="https://exposure.mzhirnov.com/"><picture><source media="(max-width: 700px)" srcset="projects/exposure-small.png"><img width="32%" src="projects/exposure.png" alt="Exposure — make a year in review from your photos, entirely in your browser"></picture></a>
+  <a href="https://orbit.mzhirnov.com/"><picture><source media="(max-width: 700px)" srcset="projects/orbit-small.png"><img width="32%" src="projects/orbit.png" alt="Orbit — map a homelab as a pixel city and simulate outages or connect a local agent"></picture></a>
+</p>
+
+Two dashboards I use at home tell me whether I need an umbrella and whether my servers are still up.
 
 <p align="center">
   <a href="https://github.com/maxzhirnov/eink-home-dashboard"><picture><source media="(max-width: 700px)" srcset="eink-small.png"><img width="49%" src="eink.png" alt="E-Ink Home Dashboard — weather and calendar from Home Assistant on an e-paper display"></picture></a>
