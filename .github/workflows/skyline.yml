@@ -1,8 +1,10 @@
-name: Update contribution skyline
+name: Update landscape and contribution skyline
 
 on:
   schedule:
+    # 06:17, 10:17, 17:17 and 22:17 Moscow time.
     - cron: '17 3 * * *'
+    - cron: '17 7,14,19 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,20 +21,32 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
           package-manager-cache: false
-      - run: node --test scripts/skyline.test.mjs
-      - run: node scripts/skyline.mjs
-      - name: Publish only changed chart files
+      - run: node --test scripts/*.test.mjs
+      - id: landscape
+        run: node scripts/landscape.mjs
+      - id: chart
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 3 * * *'
+        run: node scripts/skyline.mjs
+      - name: Publish changed profile files
+        if: ${{ !cancelled() && steps.landscape.outcome == 'success' }}
+        env:
+          CHART_RESULT: ${{ steps.chart.outcome }}
         run: |
-          git add -- README.md skyline.png skyline-small.png
+          git add -- README.md
+          if [ "$CHART_RESULT" = success ]; then
+            git add -- skyline.png skyline-small.png
+          fi
           if git diff --cached --quiet; then
-            echo "Skyline is up to date"
+            echo "Profile is up to date"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh contribution skyline"
+          git commit -m "Refresh profile landscape and activity"
           git push origin HEAD:main
