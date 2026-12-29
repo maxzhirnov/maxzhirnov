@@ -1,20 +1,10 @@
-# Maksim Zhirnov
+<a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="lake.png"><img src="lake.gif" width="100%" alt="Maksim Zhirnov — personal website. A cabin by a mountain lake at sunset."></picture></a>
 
-I work in growth marketing across fintech and consumer technology. I build tools that help teams decide where to spend the next dollar.
+I work in fintech and build things for my home lab. These two projects tell me whether I need an umbrella and whether my servers are still up.
 
-## Would you scale this campaign?
+<p align="center">
+  <a href="https://github.com/maxzhirnov/eink-home-dashboard"><picture><source media="(max-width: 700px)" srcset="eink-small.png"><img width="49%" src="eink.png" alt="E-Ink Home Dashboard — weather and calendar from Home Assistant on an e-paper display"></picture></a>
+  <a href="https://github.com/maxzhirnov/stackscope"><picture><source media="(max-width: 700px)" srcset="stackscope-small.png"><img width="49%" src="stackscope.png" alt="StackScope — a dashboard for monitoring home servers and VPS nodes"></picture></a>
+</p>
 
-A retargeting campaign gets credit for **250 sales**. In this simulation, 200 of those customers would have bought anyway.
-
-[![Simulated return on ad spend. The same $5,000 earns 3× in attributed revenue and 0.6× in incremental revenue.](retargeting.svg)](https://lab.mzhirnov.com/retargeting?users=10000&convertAnyway=0.04&persuadable=0.1&reach=0.5&lift=0.1&spend=5000&revenue=60&currency=USD)
-
-At $60 per sale, the extra 50 sales bring in $3,000 on $5,000 of spend. Before increasing the budget, I’d test how many customers buy when we hold back the ads.
-
-**[Change the assumptions in Incrementality Lab](https://lab.mzhirnov.com/retargeting?users=10000&convertAnyway=0.04&persuadable=0.1&reach=0.5&lift=0.1&spend=5000&revenue=60&currency=USD)** · [Inspect the model](https://github.com/maxzhirnov/incr-lab/blob/main/src/lib/simulation.ts)
-
-## Selected writing
-
-- [A practitioner’s guide to rapid incrementality testing](https://www.quirks.com/articles/a-practitioner-s-guide-to-rapid-incrementality-testing) · Quirk’s
-- [I’d Pay Some Customers Twice](https://www.mzhirnov.com/blog/two-profitable-growth-plans/) · When two promotions reach the same people
-
-[More essays](https://www.mzhirnov.com/) · [All four tools](https://lab.mzhirnov.com/)
+<a href="https://github.com/maxzhirnov?tab=overview&amp;from=2026-01-01&amp;to=2026-12-28"><picture><source media="(max-width: 700px)" srcset="skyline-small.png"><img width="100%" src="skyline.png" alt="4,535 GitHub contributions from January 1 through December 28, 2026. Monthly totals from January to December were 286, 72, 43, 75, 34, 341, 469, 827, 391, 1,236, 498 and 263."></picture></a>
