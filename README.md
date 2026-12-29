@@ -1,4 +1,4 @@
-<a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="lake.png"><img src="lake.gif" width="100%" alt="Maksim Zhirnov — personal website. A cabin by a mountain lake at sunset."></picture></a>
+<a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/day.png"><img src="scenes/day.gif" width="100%" alt="Maksim Zhirnov — personal website. A cabin by a mountain lake in daylight."></picture></a>
 
 I work in fintech and build things for my home lab. These two projects tell me whether I need an umbrella and whether my servers are still up.
 
