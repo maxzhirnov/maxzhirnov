@@ -2,7 +2,7 @@
 
 <p align="right"><sub>Build your own landscape with <a href="https://pixel-habitat.mzhirnov.com/"><strong>Pixel Habitat ↗</strong></a></sub></p>
 
-I work in fintech. In my spare time I take photos, run a home lab and draw tiny worlds in code.
+I work in fintech. In my spare time, I take photos, run a home lab and build software.
 
 <p align="center">
   <a href="https://pixel-habitat.mzhirnov.com/"><picture><source media="(max-width: 700px)" srcset="projects/pixel-habitat-small.png"><img width="32%" src="projects/pixel-habitat.png" alt="Pixel Habitat — build a pixel landscape for your GitHub profile"></picture></a>
