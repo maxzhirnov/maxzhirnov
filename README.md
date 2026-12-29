@@ -7,4 +7,4 @@ I work in fintech and build things for my home lab. These two projects tell me w
   <a href="https://github.com/maxzhirnov/stackscope"><picture><source media="(max-width: 700px)" srcset="stackscope-small.png"><img width="49%" src="stackscope.png" alt="StackScope — a dashboard for monitoring home servers and VPS nodes"></picture></a>
 </p>
 
-<a href="https://github.com/maxzhirnov?tab=overview&amp;from=2026-01-01&amp;to=2026-12-28"><picture><source media="(max-width: 700px)" srcset="skyline-small.png"><img width="100%" src="skyline.png" alt="4,535 GitHub contributions from January 1 through December 28, 2026. Monthly totals from January to December were 286, 72, 43, 75, 34, 341, 469, 827, 391, 1,236, 498 and 263."></picture></a>
+<a href="https://github.com/maxzhirnov?tab=overview&amp;from=2026-01-01&amp;to=2026-12-28"><picture><source media="(max-width: 700px)" srcset="skyline-small.png"><img width="100%" src="skyline.png" alt="4,535 GitHub contributions from January 1, 2026 through December 28, 2026. Jan 286, Feb 72, Mar 43, Apr 75, May 34, Jun 341, Jul 469, Aug 827, Sep 391, Oct 1,236, Nov 498, Dec 263."></picture></a>
