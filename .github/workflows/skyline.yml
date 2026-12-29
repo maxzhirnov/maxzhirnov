@@ -2,14 +2,9 @@ name: Update landscape and contribution skyline
 
 on:
   schedule:
-    # 06:17, 10:17, 17:17 and 22:17 Moscow time.
+    # Refresh the weather hourly. The daily 03:17 UTC run also updates the skyline.
     - cron: '17 3 * * *'
-    - cron: '17 7,14,19 * * *'
-    # Also check at 00:17 Moscow time when seasons change.
-    # In leap years the first February check is a no-op.
-    - cron: '17 21 28,29 2 *'
-    - cron: '17 21 31 5,8 *'
-    - cron: '17 21 30 11 *'
+    - cron: '17 0-2,4-23 * * *'
   workflow_dispatch:
 
 permissions:
@@ -43,7 +38,7 @@ jobs:
         env:
           CHART_RESULT: ${{ steps.chart.outcome }}
         run: |
-          git add -- README.md
+          git add -- README.md lake-view.svg lake-still.svg
           if [ "$CHART_RESULT" = success ]; then
             git add -- skyline.png skyline-small.png
           fi

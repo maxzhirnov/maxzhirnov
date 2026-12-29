@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
+import { render } from './lake/render.mjs';
+import { weather, holidayAt, cameo } from './lake/conditions.mjs';
+
 const timeZone = 'Europe/Moscow';
 const calendar = new Intl.DateTimeFormat('en-GB', { timeZone, month: 'numeric' });
 const clock = new Intl.DateTimeFormat('en-GB', {
@@ -9,32 +12,11 @@ const clock = new Intl.DateTimeFormat('en-GB', {
   hour: '2-digit',
 });
 
-// The original four files and descriptions are our summer landscapes.
-const summer = {
-  dawn: ['scenes/dawn', 'at sunrise'],
-  day: ['scenes/day', 'in daylight'],
-  sunset: ['lake', 'at sunset'],
-  night: ['scenes/night', 'under the stars'],
-};
-
 const seasons = ['winter', 'spring', 'summer', 'autumn'];
-const scenery = {
-  winter: 'snow falling on the firs',
-  spring: 'pink blossoms along the shore',
-  autumn: 'golden leaves drifting from the trees',
-};
-
 export function currentSeason(now) {
   const month = Number(calendar.format(now));
   return seasons[Math.floor((month % 12) / 3)];
 }
-
-function sceneFor(season, time) {
-  if (season === 'summer') return summer[time];
-  return ['scenes/' + season + '/' + time, summer[time][1] + ', with ' + scenery[season]];
-}
-
-const scenes = seasons.flatMap(season => Object.keys(summer).map(time => sceneFor(season, time)));
 
 // Use the actual time, including on manual runs and delayed cron jobs.
 export function currentScene(now) {
@@ -45,29 +27,57 @@ export function currentScene(now) {
   return 'sunset';
 }
 
-export function updateLandscape(readme, now) {
-  const [file, description] = sceneFor(currentSeason(now), currentScene(now));
-  const lines = readme.split('\n');
-  const banners = lines.filter(line => line.includes('Maksim Zhirnov — personal website.'));
-  if (banners.length !== 1) throw Error('Expected one landscape banner');
-  const original = banners[0];
-  const known = scenes.some(([path, text]) =>
-    original.includes('srcset="' + path + '.png"') &&
-    original.includes('src="' + path + '.gif"') &&
-    original.includes('A cabin by a mountain lake ' + text + '."')
-  );
-  if (!known) throw Error('Unexpected landscape markup');
-  lines[lines.indexOf(original)] = original
-    .replace(/srcset="[^"]+\.png"/, 'srcset="' + file + '.png"')
-    .replace(/src="[^"]+\.gif"/, 'src="' + file + '.gif"')
-    .replace(/A cabin by a mountain lake [^"]+/, 'A cabin by a mountain lake ' + description + '.');
-  return lines.join('\n');
+export function sceneAt(now, conditions) {
+  const season = currentSeason(now);
+  const time = currentScene(now);
+  const holiday = holidayAt(now);
+  const event = cameo(now, season, time, conditions);
+  return { season, time, weather: conditions, holiday, event };
+}
+
+const conditionsText = {
+  clear: 'clear skies',
+  partly: 'scattered clouds',
+  cloudy: 'overcast skies',
+  snow: 'falling snow',
+  blizzard: 'heavy snowfall',
+  rain: 'rain',
+  downpour: 'heavy rain',
+  storm: 'a thunderstorm',
+  fog: 'mist on the lake',
+};
+const holidays = {
+  anniversary: 'Account anniversary balloons',
+  newyear: 'New Year lights',
+  halloween: 'Halloween pumpkins and bats',
+  flight: 'A floating cabin for April Fools’ Day',
+};
+const timeText = { dawn: 'at dawn', day: 'by day', sunset: 'at sunset', night: 'at night' };
+
+export function updateLandscape(source, scene) {
+  const { season, time, weather, holiday } = scene;
+  const [banner, ...rest] = source.split('\n');
+  if (
+    !banner.includes('Maksim Zhirnov — personal website.') ||
+    !banner.includes('src="lake-view.svg"') ||
+    !banner.includes('srcset="lake-still.svg"')
+  )
+    throw Error('Unexpected landscape markup');
+  let alt = 'Maksim Zhirnov — personal website. A mountain lake in ' + season + ' ' + timeText[time];
+  if (conditionsText[weather]) alt += ', with ' + conditionsText[weather];
+  alt += '.';
+  if (holiday) alt += ' ' + holidays[holiday] + '.';
+  return [banner.replace(/alt="[^"]*"/, 'alt="' + alt + '"'), ...rest].join('\n');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const now = new Date();
-  const original = readFileSync('README.md', 'utf8');
-  const updated = updateLandscape(original, now);
-  if (updated !== original) writeFileSync('README.md', updated);
-  console.log(now.toISOString(), currentSeason(now), currentScene(now), updated === original ? 'unchanged' : 'updated');
+  const scene = sceneAt(now, await weather(now));
+  const readme = updateLandscape(readFileSync('README.md', 'utf8'), scene);
+  const live = render(scene);
+  const still = render(scene, true);
+  writeFileSync('lake-view.svg', live);
+  writeFileSync('lake-still.svg', still);
+  writeFileSync('README.md', readme);
+  console.log(now.toISOString(), scene);
 }

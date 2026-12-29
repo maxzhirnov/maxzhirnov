@@ -1,4 +1,4 @@
-<a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="scenes/winter/day.png"><img src="scenes/winter/day.gif" width="100%" alt="Maksim Zhirnov — personal website. A cabin by a mountain lake in daylight, with snow falling on the firs."></picture></a>
+<a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="lake-still.svg"><img src="lake-view.svg" width="100%" alt="Maksim Zhirnov — personal website. A mountain lake in winter by day, with falling snow. New Year lights."></picture></a>
 
 I work in fintech and build things for my home lab. These two projects tell me whether I need an umbrella and whether my servers are still up.
 
@@ -8,3 +8,5 @@ I work in fintech and build things for my home lab. These two projects tell me w
 </p>
 
 <a href="https://github.com/maxzhirnov?tab=overview&amp;from=2026-01-01&amp;to=2026-12-28"><picture><source media="(max-width: 700px)" srcset="skyline-small.png"><img width="100%" src="skyline.png" alt="4,535 GitHub contributions from January 1, 2026 through December 28, 2026. Jan 286, Feb 72, Mar 43, Apr 75, May 34, Jun 341, Jul 469, Aug 827, Sep 391, Oct 1,236, Nov 498, Dec 263."></picture></a>
+
+<sub>Lake animation based on the Moscow forecast from <a href="https://www.met.no/en">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub>
