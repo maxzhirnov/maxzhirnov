@@ -13,7 +13,7 @@ I work in fintech. In my spare time, I take photos, run a home lab and build sof
 <p align="center">
   <a href="https://github.com/maxzhirnov/window-shift"><picture><source media="(max-width: 700px)" srcset="projects/window-shift-small.png"><img width="98%" src="projects/window-shift.png" alt="Window Shift — see how changing the attribution window changes which marketing channel gets credit for the same orders"></picture></a>
   <br>
-  <sub>Same 1,000 simulated orders. Different channel rankings. &nbsp; <a href="https://github.com/maxzhirnov/window-shift/blob/main/docs/protocol.md">Read the protocol ↗</a></sub>
+  <sub><a href="https://shift.mzhirnov.com/"><strong>Run the experiment ↗</strong></a> &nbsp; · &nbsp; <a href="https://github.com/maxzhirnov/window-shift/blob/main/docs/protocol.md">Read the protocol ↗</a></sub>
 </p>
 
 Two dashboards I use at home tell me whether I need an umbrella and whether my servers are still up.
