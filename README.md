@@ -23,6 +23,6 @@ Two dashboards I use at home tell me whether I need an umbrella and whether my s
   <a href="https://github.com/maxzhirnov/stackscope"><picture><source media="(max-width: 700px)" srcset="stackscope-small.png"><img width="49%" src="stackscope.png" alt="StackScope — a dashboard for monitoring home servers and VPS nodes"></picture></a>
 </p>
 
-<a href="https://github.com/maxzhirnov?tab=overview&amp;from=2026-01-01&amp;to=2026-12-31"><picture><source media="(max-width: 700px)" srcset="skyline-small.png"><img width="100%" src="skyline.png" alt="4,565 GitHub contributions from January 1, 2026 through December 31, 2026. Jan 286, Feb 72, Mar 43, Apr 75, May 34, Jun 341, Jul 469, Aug 827, Sep 391, Oct 1,236, Nov 498, Dec 293."></picture></a>
+<a href="https://github.com/maxzhirnov?tab=overview"><picture><source media="(max-width: 700px)" srcset="skyline-small.png"><img width="100%" src="skyline.png" alt="4,279 GitHub contributions from February 1, 2026 through January 1, 2027. Feb 72, Mar 43, Apr 75, May 34, Jun 341, Jul 469, Aug 827, Sep 391, Oct 1,236, Nov 498, Dec 293, Jan 0."></picture></a>
 
 <sub>Lake animation based on the Moscow forecast from <a href="https://www.met.no/en">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></sub>
