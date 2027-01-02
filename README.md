@@ -1,4 +1,4 @@
-<a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="lake-still.svg"><img src="lake-view.svg" width="100%" alt="Maksim Zhirnov — personal website. A mountain lake in winter at night, with falling snow. Account anniversary balloons."></picture></a>
+<a href="https://www.mzhirnov.com/"><picture><source media="(prefers-reduced-motion: reduce)" srcset="lake-still.svg"><img src="lake-view.svg" width="100%" alt="Maksim Zhirnov — personal website. A mountain lake in winter by day, with falling snow. Account anniversary balloons."></picture></a>
 
 <p align="right"><sub>Build your own landscape with <a href="https://pixel-habitat.mzhirnov.com/"><strong>Pixel Habitat ↗</strong></a></sub></p>
 
